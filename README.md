@@ -1,6 +1,6 @@
 ## Convex + Better Auth + React
 
-This is a straight import for the convex+better auth react sample. 
+This is a straight import for the [convex+better auth react sample](https://github.com/get-convex/better-auth/tree/main/examples/react).
 
 It shows problems when trying to create integration tests with better-auth.
 
