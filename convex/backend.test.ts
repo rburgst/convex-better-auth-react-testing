@@ -1,7 +1,9 @@
+import { register as registerBetterAuth } from "@convex-dev/better-auth/test";
 import { convexTest } from "convex-test";
 import { describe, expect, it } from "vitest";
 
-import { api, components } from "./_generated/api";
+
+import { api } from "./_generated/api";
 import schema from "./schema";
 
 console.log("glob", import.meta.dirname);
@@ -10,7 +12,7 @@ console.log("modules", modules);
 
 function makeTest() {
 	const t = convexTest(schema, modules);
-	t.registerComponent("betterAuth", components.betterAuth, modules);
+	registerBetterAuth(t)
 	return t;
 }
 

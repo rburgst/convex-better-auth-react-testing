@@ -1,11 +1,12 @@
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import { authComponent } from "./auth";
+import { authComponent, getCurrentUser } from "./auth";
+import { internal } from "./_generated/api";
 
 export const get = query({
   args: {},
   handler: async (ctx) => {
-    const user = await authComponent.getAuthUser(ctx);
+    const user = await getCurrentUser(ctx);
     if (!user) {
       throw new ConvexError("Unauthenticated");
     }
@@ -20,7 +21,8 @@ export const get = query({
 export const create = mutation({
   args: { text: v.string() },
   handler: async (ctx, args) => {
-    const user = await authComponent.getAuthUser(ctx);
+    const user = await getCurrentUser(ctx);
+
     if (!user) {
       throw new ConvexError("Unauthenticated");
     }
@@ -39,7 +41,7 @@ export const create = mutation({
 export const toggle = mutation({
   args: { id: v.id("todos") },
   handler: async (ctx, args) => {
-    const user = await authComponent.getAuthUser(ctx);
+    const user = await getCurrentUser(ctx);
     if (!user) {
       throw new ConvexError("Unauthenticated");
     }
@@ -63,7 +65,7 @@ export const toggle = mutation({
 export const remove = mutation({
   args: { id: v.id("todos") },
   handler: async (ctx, args) => {
-    const user = await authComponent.getAuthUser(ctx);
+    const user = await getCurrentUser(ctx);
     if (!user) {
       throw new ConvexError("Unauthenticated");
     }

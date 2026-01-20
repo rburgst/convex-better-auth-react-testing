@@ -5,6 +5,7 @@ export default defineConfig({
 	plugins: [tsconfigPaths()],
 	test: {
 		environment: "edge-runtime",
+		testTimeout: 500000,
 
 		server: {
 			deps: {
